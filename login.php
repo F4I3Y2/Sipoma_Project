@@ -63,7 +63,7 @@ if (isset($_POST['login'])) {
       <label>Password</label>
       <input name="password" type="password" required>
 
-      <button class="btn" type="submit" name="login">Continue</button>
+      <button class="btn-primary" type="submit" name="login">Continue</button>
     </form>
 
     <p>Belum punya akun? <a href="register.php">Register</a></p>

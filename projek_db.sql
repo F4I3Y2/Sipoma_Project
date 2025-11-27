@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 26, 2025 at 01:05 PM
+-- Generation Time: Nov 27, 2025 at 09:31 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -31,8 +31,9 @@ CREATE TABLE `produk` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `nama_produk` varchar(255) NOT NULL,
-  `merk` varchar(150) DEFAULT NULL,
+  `nama_perusahaan` varchar(255) DEFAULT NULL,
   `nie` varchar(100) DEFAULT NULL,
+  `jenis_produk` varchar(50) DEFAULT NULL,
   `pendaftar` varchar(255) DEFAULT NULL,
   `komposisi` text DEFAULT NULL,
   `status` enum('pending','approved','rejected') DEFAULT 'pending',
@@ -44,10 +45,16 @@ CREATE TABLE `produk` (
 -- Dumping data for table `produk`
 --
 
-INSERT INTO `produk` (`id`, `user_id`, `nama_produk`, `merk`, `nie`, `pendaftar`, `komposisi`, `status`, `catatan_admin`, `created_at`) VALUES
-(3, 3, 'evolene', 'susu protein', '12342435', NULL, 'Susu Sapi 100%', 'approved', NULL, '2025-11-26 10:47:02'),
-(4, 3, 'indomie', 'Mie Instan', '12232434', NULL, 'Tepung', 'approved', NULL, '2025-11-26 10:50:57'),
-(5, 2, 'Milo', 'Susu', '123240008', 'Wingga', 'Susu 80%', 'rejected', NULL, '2025-11-26 12:03:39');
+INSERT INTO `produk` (`id`, `user_id`, `nama_produk`, `nama_perusahaan`, `nie`, `jenis_produk`, `pendaftar`, `komposisi`, `status`, `catatan_admin`, `created_at`) VALUES
+(8, 2, 'milo', 'Nestle', '123240008', 'Pangan Olahan', 'Goji', 'Susu Sapi 100%', 'approved', NULL, '2025-11-27 13:36:33'),
+(9, 2, 'PARAMEX FLU & BATUK PE', 'KONIMEX - Indonesia', '12324008', 'Obat', 'newaero', 'DEXTROMETHORPHAN HYDROBROMIDE\r\nPARACETAMOL\r\nPHENYLEPHRINE HYDROCHLORIDE', 'approved', NULL, '2025-11-27 13:44:08'),
+(10, 2, 'INHALER CAP KAPAK', 'PT YAHI UTAMA', 'QD212637941', 'Obat Kuasi', 'PT YAHI UTAMA', 'Camphor\r\nMenthol\r\nOleum Eucalyptus', 'approved', NULL, '2025-11-27 13:45:34'),
+(11, 2, 'ROTI MANIS RASA COKELAT (oval)', 'PT. Citra Food Abadi', 'MD 222839001301182', 'Pangan Olahan', 'CITRA FOOD ABADI', 'Tepung , Telur', 'approved', NULL, '2025-11-27 13:47:14'),
+(12, 2, 'Hair Keratin VICIA BEAUTY', 'Omega Jaya Chemindo', 'NA18251003082', 'Kosmetik', 'OMEGA JAYA CHEMINDO, CV', 'Keratin', 'approved', NULL, '2025-11-27 13:49:16'),
+(13, 2, 'REDOXON TRIPLE ACTION CHEWABLE TABLETS', 'PT BAYER INDONESIA', 'SD211500511E', 'Suplemen Kesehatan', 'PT BAYER INDONESIA', 'Ascorbic Acid 97 %\r\nSodium Ascorbate\r\nVitamin C\r\nVitamin D3 (cholecalciferol)\r\nZinc\r\nZinc Citrate Trihydrate', 'approved', NULL, '2025-11-27 13:50:12'),
+(14, 2, 'JAMU SABDO ENCOK', 'PT SABDO PALON', 'TR053252281', 'Obat Tradisional', 'PT SABDO PALON', 'Alyxia Reinwardtii Cortex\r\nParkia Roxburghii Semen\r\nPhyllanthus Niruri Herba\r\nPiperis Nigri Fructus\r\nPiperis Retrofracti Fructus\r\nZingiberis aromaticae Rhizoma\r\nZingiber Officinale Rhizome', 'approved', NULL, '2025-11-27 13:51:17'),
+(15, 2, 'Crevolene', 'PT . Evolene Indonesia', '123334432', 'Suplemen Kesehatan', 'PT Crevolene Indonesia', 'Creatine 60%', 'approved', NULL, '2025-11-27 14:27:20'),
+(16, 1, 'Evolene', 'PT Evlone Indonesia', '3e82324', 'Suplemen Kesehatan', 'PT Evolene Indonesia', 'Whey Protein 80%', 'rejected', NULL, '2025-11-27 19:27:25');
 
 -- --------------------------------------------------------
 
@@ -73,7 +80,8 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `nama_pt`, `no_telp`, `role`, `created_at`) VALUES
 (1, 'admin', 'sipoma@gmail.com', '$2y$10$kPCLHf9OBFP2r7oLztQsOeN0T6qNPKWrU6fue/EIFaFp5U95Ojy9i', 'SIPOMA', '082250093311', 'admin', '2025-11-26 10:36:23'),
 (2, 'faiz', 'faaizmuhammad15@gmail.com', '$2y$10$OB08cWIaUocZ3ZwVc3TGfu3npVvD57mwXy3E0UEmJNGFvxnDhPegy', 'wwddw', '2323232', 'user', '2025-11-25 13:31:24'),
-(3, 'goji', 'goji@gmail.com', '$2y$10$QA0wq2oarcFp40GiDVT28u5pNv1tR1eQkpqW3fXfHkpaG7Dv/GK5y', '-', '086442323', 'user', '2025-11-25 16:10:16');
+(3, 'goji', 'goji@gmail.com', '$2y$10$QA0wq2oarcFp40GiDVT28u5pNv1tR1eQkpqW3fXfHkpaG7Dv/GK5y', '-', '086442323', 'user', '2025-11-25 16:10:16'),
+(5, 'wingga', 'wingga@gmail.com', '$2y$10$.W1Uk58UJR.53gHE1P1JbeCCkBtGjFMlOBHhniTf9Uz12rSwYYd62', 'PT . Academy Crypto', '082250093311', 'user', '2025-11-27 19:12:49');
 
 --
 -- Indexes for dumped tables
@@ -102,13 +110,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables

@@ -1,31 +1,20 @@
 <?php
 session_start();
 require 'koneksi.php';
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php?need=1");
-    exit;
-}
+if (!isset($_SESSION['user_id'])) { header("Location: login.php?need=1"); exit; }
 
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user_id = $_SESSION['user_id'];
-    $nama_produk = trim($_POST['nama_produk']);
-    $merk = trim($_POST['merk']);
-    $nie = trim($_POST['nie']);
-    $pendaftar = trim($_POST['pendaftar'] ?? '');
-    $komposisi = trim($_POST['komposisi']);
-
-    if (!$nama_produk) $msg = "Nama produk wajib diisi.";
-    else {
-        $ins = $conn->prepare("INSERT INTO produk (user_id, nama_produk, merk, nie, pendaftar, komposisi) VALUES (?,?,?,?,?,?)");
-        $ins->bind_param("isssss", $user_id, $nama_produk, $merk, $nie, $pendaftar, $komposisi);
-
-        if ($ins->execute()) {
-            $msg = "Produk berhasil didaftarkan dan statusnya 'pending'. Admin akan meninjau.";
-        } else {
-            $msg = "Gagal mendaftarkan produk.";
-        }
-    }
+    $nama_produk = $_POST['nama_produk'];
+    $nama_perusahaan = $_POST['nama_perusahaan'];
+    $nie = $_POST['nie'];
+    $jenis_produk = $_POST['jenis_produk'];
+    $pendaftar = $_POST['nama_pendaftar'];
+    $komposisi = $_POST['komposisi'];
+    
+    $conn->query("INSERT INTO produk (user_id, nama_produk, nama_perusahaan, nie, jenis_produk, pendaftar, komposisi) VALUES ('$user_id', '$nama_produk', '$nama_perusahaan', '$nie', '$jenis_produk', '$pendaftar', '$komposisi')");
+    $msg = "Produk berhasil diajukan! Menunggu persetujuan admin.";
 }
 ?>
 <!doctype html>
@@ -36,36 +25,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="dashboard-body">
-  <nav class="topbar">
-    <div class="brand">SIPOMA</div>
-    <div class="nav-right"><a href="dashboard.php">Home</a> | <a href="logout.php">Logout</a></div>
-  </nav>
-  <main class="container">
-    <a href="dashboard.php" class="btn-back">← Kembali ke Dashboard</a>
-    <h2>Form Pendaftaran Produk</h2>
 
-    <?php if($msg): ?>
-        <div class="note"><?php echo htmlspecialchars($msg); ?></div>
-    <?php endif; ?>
+  <div class="container" style="max-width:800px;"> <a href="dashboard.php" class="btn-minimal">← Kembali ke Dashboard</a>
 
-    <form method="post" class="form-card">
-      <label>Nama Produk *</label>
-      <input name="nama_produk" required>
+    <div class="form-card">
+        <h2>Form Pendaftaran Produk</h2>
+        <?php if($msg): ?><div class="hasil-box success" style="margin-bottom:20px; padding:10px;"><?php echo htmlspecialchars($msg); ?></div><?php endif; ?>
 
-      <label>Merk</label>
-      <input name="merk">
+        <form method="post">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+              <div>
+                  <label>Nama Produk *</label>
+                  <input name="nama_produk" required placeholder="Nama Produk">
+              </div>
+              <div>
+                  <label>Nama Perusahaan</label>
+                  <input name="nama_perusahaan" placeholder="PT / CV ...">
+              </div>
+          </div>
 
-      <label>NIE</label>
-      <input name="nie">
+          <label>Nomor Izin Edar (NIE)</label>
+          <input name="nie" placeholder="Contoh: NA1820...">
+          
+          <label>Jenis Produk *</label>
+          <select name="jenis_produk" required>
+              <option value="">-- Pilih Jenis Produk --</option>
+              <option value="Obat">Obat</option>
+              <option value="Obat Tradisional">Obat Tradisional</option>
+              <option value="Suplemen Kesehatan">Suplemen Kesehatan</option>
+              <option value="Kosmetik">Kosmetik</option>
+              <option value="Pangan Olahan">Pangan Olahan</option>
+              <option value="Obat Kuasi">Obat Kuasi</option>
+          </select>
 
-      <label>Nama Pendaftar</label>
-      <input name="pendaftar">
+          <label>Nama Pendaftar</label>
+          <input name="nama_pendaftar" placeholder="Nama Anda">
 
-      <label>Komposisi (detail)</label>
-      <textarea name="komposisi" rows="5"></textarea>
+          <label>Komposisi (Detail) *</label>
+          <textarea name="komposisi" required placeholder="Sebutkan kandungan bahan..."></textarea>
 
-      <button class="btn" type="submit">Daftarkan</button>
-    </form>
-  </main>
+          <button class="btn-primary" type="submit">Ajukan Pendaftaran</button>
+        </form>
+    </div>
+  </div>
+
 </body>
 </html>

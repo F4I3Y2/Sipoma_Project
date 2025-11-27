@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <input name="nama_pt">
       <label>No Telp</label>
       <input name="no_telp">
-      <button type="submit" class="btn">Register</button>
+      <button type="submit" class="btn-primary">Register</button>
     </form>
     <p>Sudah punya akun? <a href="login.php">Login</a></p>
   </div>
